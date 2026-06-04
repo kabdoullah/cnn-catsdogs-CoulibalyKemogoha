@@ -1,6 +1,6 @@
 # CNN Cats vs Dogs — TP Deep Learning
 
-**Auteur** : Coulibaly Abdoullah
+**Auteur** : Coulibaly Kemogoha Abdoulaye
 **Cours** : Deep Learning — Master 1 IA, DIT (Dakar Institute of Technology)
 **Date** : Mai 2026
 
@@ -55,17 +55,20 @@ python train_transfer.py --epochs 10 --backbone resnet18
 ```
 
 ### Notebook
-Ouvrir `notebook_solutions.ipynb` (toutes les cellules TODO complétées + visualisations comparatives).
+Ouvrir `notebook_solutions.ipynb` : orchestre les deux expériences (CNN from scratch + Transfer Learning ResNet18), génère les courbes comparatives (Adam vs SGD, scratch vs transfer), la matrice de confusion et l'analyse des images mal classifiées.
+
+Recommandé sur Google Colab avec T4 GPU activé. Les cellules de setup au début clonent le repo et chargent le dataset depuis Google Drive automatiquement.
 
 ## Résultats
 
 Évaluation sur le test set (2500 images, seed=42, Colab T4) :
 
-| Modèle              | Optimiseur | Test Loss | Test Accuracy | Précision | Recall  | F1     |
-|---------------------|------------|----------:|--------------:|----------:|--------:|-------:|
-| CNN from scratch    | Adam       | 0.4097    | **0.8160**    | 0.8086    | 0.8280  | 0.8182 |
-| CNN from scratch    | SGD        | *à venir* | *à venir*     | *à venir* | *à venir* | *à venir* |
-| ResNet18 (transfer) | Adam       | 0.0223    | **0.9908**    | 0.9920    | 0.9896  | 0.9908 |
+| Modèle              | Optimiseur | Loss    | Accuracy   | Précision | Recall  | F1     | Set            |
+|---------------------|------------|--------:|-----------:|----------:|--------:|-------:|----------------|
+| CNN from scratch    | Adam       | 0.4097  | **0.8160** | 0.8086    | 0.8280  | 0.8182 | Test (2500)    |
+| CNN from scratch    | SGD        | 0.5041  | 0.7600     | 0.7730    | 0.7370  | 0.7546 | Val (4500) †   |
+| ResNet18 (transfer) | Adam       | 0.0223  | **0.9908** | 0.9920    | 0.9896  | 0.9908 | Test (2500)    |
+
 
 **Matrice de confusion** (classe positive = chien) :
 
@@ -82,17 +85,19 @@ Ouvrir `notebook_solutions.ipynb` (toutes les cellules TODO complétées + visua
 ## Structure du projet
 
 ```
-cnn-catsdogs-Coulibaly/
+cnn-catsdogs-CoulibalyKemogoha/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
-├── notebook_solutions.ipynb   # cellules TODO complétées + visualisations
-├── train_scratch.py           # Expérience A — CNN from scratch
-├── train_transfer.py          # Expérience B — Transfer learning
+├── notebook_solutions.ipynb   # orchestration + visualisations comparatives
+├── train_scratch.py           # Expérience A — CNN from scratch (Conv+BN+ReLU+Pool)
+├── train_transfer.py          # Expérience B — Transfer learning ResNet18
+├── evaluate_and_plot.py       # courbes, matrice confusion, images mal classées
 ├── models/                    # checkpoints .pth (ignorés par git)
 ├── data/                      # données (ignorées par git)
 └── utils/
-    └── metrics.py             # accuracy, précision, recall
+    ├── __init__.py
+    └── metrics.py             # accuracy, précision, recall, TP/FP/FN/TN
 ```
 
 ## Reproductibilité
