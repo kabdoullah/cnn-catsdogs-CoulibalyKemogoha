@@ -33,7 +33,7 @@ métriques finales (accuracy, précision, recall, matrice de confusion).
 
 - Python 3.10+
 - PyTorch 2.x + torchvision
-- GPU utilisé : *à compléter après run* (ex. Tesla T4 sur Google Colab, ou RTX 3060 local)
+- GPU utilisé : Tesla T4 (Google Colab)
 
 ## Installation
 
@@ -59,11 +59,25 @@ Ouvrir `notebook_solutions.ipynb` (toutes les cellules TODO complétées + visua
 
 ## Résultats
 
-| Modèle              | Optimiseur | Test Accuracy | Précision | Recall |
-|---------------------|------------|--------------:|----------:|-------:|
-| CNN from scratch    | Adam       | *à remplir*   | *à remplir* | *à remplir* |
-| CNN from scratch    | SGD        | *à remplir*   | *à remplir* | *à remplir* |
-| ResNet18 (transfer) | Adam       | *à remplir*   | *à remplir* | *à remplir* |
+Évaluation sur le test set (2500 images, seed=42, Colab T4) :
+
+| Modèle              | Optimiseur | Test Loss | Test Accuracy | Précision | Recall  | F1     |
+|---------------------|------------|----------:|--------------:|----------:|--------:|-------:|
+| CNN from scratch    | Adam       | 0.4097    | **0.8160**    | 0.8086    | 0.8280  | 0.8182 |
+| CNN from scratch    | SGD        | *à venir* | *à venir*     | *à venir* | *à venir* | *à venir* |
+| ResNet18 (transfer) | Adam       | 0.0223    | **0.9908**    | 0.9920    | 0.9896  | 0.9908 |
+
+**Matrice de confusion** (classe positive = chien) :
+
+| Modèle              | TP    | FP  | FN  | TN    |
+|---------------------|------:|----:|----:|------:|
+| CNN scratch (Adam)  | 1035  | 245 | 215 | 1005  |
+| ResNet18 (transfer) | 1237  |  10 |  13 | 1240  |
+
+**Observations** :
+- Transfer learning gagne de **+17.5 pts** d'accuracy sur le CNN from scratch — confirme que les features ImageNet (chats, chiens et autres animaux déjà présents dans les 1000 classes) sont quasi-parfaites pour cette tâche.
+- ResNet18 fait seulement **23 erreurs sur 2500** (10 FP + 13 FN) → presque équilibré entre les deux types d'erreurs.
+- Le CNN from scratch a un léger biais vers la classe « chien » (245 FP vs 215 FN) — surdétecte un peu les chiens.
 
 ## Structure du projet
 
